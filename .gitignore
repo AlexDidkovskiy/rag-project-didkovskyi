@@ -1,0 +1,22 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# Editor settings
+.vscode/
+.idea/
+
+# Local data and vector indexes
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.7z
+*.xml
+*.faiss
+chroma_db/
+qdrant_storage/
