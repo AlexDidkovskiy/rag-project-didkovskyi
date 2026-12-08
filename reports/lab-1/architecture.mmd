@@ -1,0 +1,19 @@
+flowchart TD
+    subgraph offline [Offline]
+        dump["CS Stack Exchange XML dump"] --> ingest["Data Ingestion Pipeline (clean & chunk)"]
+        ingest --> embed["Embedding Model (all-MiniLM-L6-v2)"]
+        embed --> vector["Vector Index (Chroma)"]
+        ingest --> bm25["BM25 Index"]
+    end
+
+    subgraph online [Online]
+        question["User"] --> cli_in["CLI User Interface"]
+        cli_in --> retrieve["Retriever (Dense + BM25 + RRF)"]
+        retrieve --> generate["Generation Model (Ollama / llama3.2:3b)"]
+        generate --> citations["Citation check"]
+        citations --> cli_out["CLI User Interface"]
+        cli_out --> answer["User"]
+    end
+
+    retrieve -.->|Dense query| vector
+    retrieve -.->|BM25 query| bm25

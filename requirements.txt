@@ -1,1 +1,16 @@
-# Project dependencies will be pinned per lab stage
+# ingestion
+beautifulsoup4
+lxml
+pyyaml
+
+# embeddings & db
+sentence-transformers
+chromadb
+
+# retrieval & llm
+rank-bm25
+ollama
+pydantic
+
+# tests
+pytest

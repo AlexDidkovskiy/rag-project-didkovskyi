@@ -1,0 +1,31 @@
+dataset:
+  name: cs.stackexchange.com
+  license: CC BY-SA 4.0
+  target_docs: 3000
+  raw_dir: data/raw
+  chunks_file: data/processed/chunks.jsonl
+
+chunking:
+  size_words: 300
+  overlap_words: 50
+
+embeddings:
+  model: sentence-transformers/all-MiniLM-L6-v2
+  device: cpu
+
+vector_store:
+  type: chroma
+  persist_dir: chroma_db
+  collection: cs_qa
+
+retrieval:
+  dense_k: 10
+  bm25_k: 10
+  rrf_k: 60
+  top_k: 5
+
+llm:
+  provider: ollama
+  model: llama3.2:3b
+  temperature: 0.1
+  max_retries: 1
